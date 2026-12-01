@@ -105,7 +105,7 @@ let page = 0,
 async function api(method, body) {
   const res = await fetch(
     (location.hostname === "yunjae125.github.io"
-      ? "https://yswedding.ghkddbswo127.chatgpt.site"
+      ? "https://yswedding-guestbook.ghkddbswo127.workers.dev"
       : "") +
       "/api/messages" +
       (method === "GET" ? `?page=${page}` : ""),
