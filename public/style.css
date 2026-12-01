@@ -49,11 +49,10 @@ section[id] {
 }
 
 .site-nav {
-  padding: 0 16px 16px;
-  display: flex;
+  padding: 8px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 64px));
   justify-content: center;
-  flex-wrap: wrap;
-  gap: clamp(10px, 3vw, 22px);
 }
 .site-nav a {
   display: grid;
@@ -191,9 +190,13 @@ section[id] {
 }
 .cover-music-button {
   position: absolute; z-index: 2; inset: 8px 8px auto auto;
-  width: 44px; height: 44px; border: 0; color: white; font: 18px system-ui;
+  width: 44px; height: 44px; padding: 0; border: 0; color: white;
   background: radial-gradient(circle, #0009 0 13px, transparent 14px);
 }
+.cover-music-button:not([hidden]) { display: grid; place-items: center; }
+.cover-music-button .music-pause,
+.cover-music-button.is-playing .music-play { display: none; }
+.cover-music-button.is-playing .music-pause { display: inline; }
 @keyframes cover-drift {
   from { transform: translate(-3px, 14px); }
   to { transform: translate(4px, -18px); }
@@ -289,7 +292,8 @@ h2 {
 }
 .gallery-carousel-frame {
   position: relative;
-  padding-block-start: 25px;
+  --heart-space: 48px;
+  padding-block-start: var(--heart-space);
 }
 .gallery-hearts {
   position: absolute;
@@ -376,21 +380,24 @@ h2 {
 .gallery-arrow {
   position: absolute;
   z-index: 1;
-  top: calc(50% + 12.5px);
+  top: calc(50% + var(--heart-space) / 2);
   translate: 0 -50%;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   padding: 0 0 3px;
-  border: 1px solid #d0c2b3;
-  border-radius: 50%;
-  background: #fff;
+  border: 0;
+  background: transparent;
   color: var(--ink);
   font:
     1.6rem/1 system-ui,
     sans-serif;
   touch-action: manipulation;
+}
+.gallery-arrow:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
 }
 .gallery-arrow[aria-disabled="true"] {
   opacity: 0.45;
@@ -828,6 +835,10 @@ body.modal-open {
   margin: 55px auto 0;
 }
 .month-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
   font:
     500 32px "Gowun Batang",
     serif;
@@ -837,7 +848,7 @@ body.modal-open {
   font:
     30px "Cormorant Garamond",
     serif;
-  margin-left: 8px;
+  font-variant-numeric: lining-nums;
   color: var(--accent);
 }
 .calendar {

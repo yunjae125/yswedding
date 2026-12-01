@@ -307,7 +307,7 @@ const music = $("cover-music");
 const musicButton = document.querySelector(".cover-music-button");
 if (music && musicButton) {
   function showPlaybackState() {
-    musicButton.textContent = music.paused ? "▷" : "Ⅱ";
+    musicButton.classList.toggle("is-playing", !music.paused);
     musicButton.setAttribute("aria-label", music.paused ? "배경음악 재생" : "배경음악 일시정지");
   }
   musicButton.hidden = false;
