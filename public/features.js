@@ -302,3 +302,27 @@ form.addEventListener("submit", async (event) => {
 
 updateRemaining();
 loadMessages();
+
+const music = $("cover-music");
+const musicButton = document.querySelector(".cover-music-button");
+if (music && musicButton) {
+  function showPlaybackState() {
+    musicButton.textContent = music.paused ? "▷" : "Ⅱ";
+    musicButton.setAttribute("aria-label", music.paused ? "배경음악 재생" : "배경음악 일시정지");
+  }
+  musicButton.hidden = false;
+  music.addEventListener("play", showPlaybackState);
+  music.addEventListener("pause", showPlaybackState);
+  musicButton.addEventListener("click", async () => {
+    if (!music.paused) {
+      music.pause();
+      return;
+    }
+    try {
+      await music.play();
+    } catch {
+      showPlaybackState();
+      toast("음악을 재생할 수 없습니다. 잠시 후 다시 눌러 주세요.");
+    }
+  });
+}

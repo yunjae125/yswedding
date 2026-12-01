@@ -64,20 +64,21 @@
       id="cover-preload"
       rel="preload"
       as="image"
-      href="photos/cover.webp"
+      href="window-cover.webp"
       type="image/webp"
       fetchpriority="high"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&family=Great+Vibes&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=20261201-margins" />
+    <link rel="preload" as="font" type="font/ttf" href="GreatVibes-Regular.ttf" crossorigin />
+    <link rel="stylesheet" href="style.css?v=20261201-music" />
     <script src="photos.js?v=20261120" defer></script>
     <script src="app.js?v=20261120-sharp" defer></script>
-    <script src="features.js?v=20261201-account" defer></script>
+    <script src="features.js?v=20261201-music" defer></script>
   </head>
   <body>
     <main id="top">
@@ -110,21 +111,17 @@
               image.src = document.getElementById("cover-preload").href;
             })();
           </script>
-          <h1 id="wedding-title" lang="en">
-            <span>Our</span>
-            <span>wedding day</span>
-          </h1>
-        </div>
-        <div class="hero-details">
-          <time datetime="2027-04-24T11:00:00+09:00"
-            >2027. 04. 24. SAT <span>·</span> 오전 11시</time
-          >
-          <p>군산 스테이 웨딩</p>
-          <a
-            class="hero-scroll"
-            href="#invitation"
-            aria-label="초대 글로 이동"
-          ></a>
+          <div class="cover-specks" aria-hidden="true"></div>
+          <audio id="cover-music" src="wedding-piano.m4a" preload="none" loop></audio>
+          <button type="button" class="cover-music-button" hidden aria-label="배경음악 재생">▷</button>
+          <div class="cover-intro" aria-hidden="true" lang="en">
+            <div class="intro-words"><span>We are</span><span>getting</span><span>married</span></div>
+          </div>
+          <div class="cover-type">
+            <time datetime="2027-04-24">2027 <i aria-hidden="true"></i> 04.24</time>
+            <h1 id="wedding-title" lang="en">yun jae &amp; so jung</h1>
+            <p lang="en">– Gunsan Stay Wedding –</p>
+          </div>
         </div>
       </section>
       <nav class="site-nav" aria-label="청첩장 메뉴">
@@ -267,7 +264,7 @@
             </div>
             <div>
               <dt><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="12" rx="3"/><path d="M3 12h18M8 6v6m5-6v6m5-6v6"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>인천 대절버스</dt>
-              <dd>오전 7시 경인교대입구역 1번 출구 신한은행 앞에서 출발합니다. 군산 도착 후 웨딩홀 셔틀버스로 갈아타 주세요.<br />돌아가는 버스는 오후 2시, 군산에서 처음 내린 곳에서 출발합니다.</dd>
+              <dd>오전 7시 경인교대입구역 1번 출구 신한은행 앞에서 출발합니다.<br />차량번호 <strong class="charter-plate">인천 71 사 1568</strong><br />군산 도착 후 웨딩홀 셔틀버스로 갈아타 주세요.<br />돌아가는 버스는 오후 2시, 군산에서 처음 내린 곳에서 출발합니다.</dd>
             </div>
           </dl>
           <p class="travel-note">
