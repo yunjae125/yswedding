@@ -18,6 +18,7 @@ html {
   scroll-behavior: smooth;
 }
 body {
+  width: calc(100% - clamp(16px, 5vw, 32px));
   max-width: var(--page-width);
   margin: 0 auto;
   background: var(--paper);
