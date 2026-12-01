@@ -1,6 +1,6 @@
 :root {
-  --paper: #fcf9f2;
-  --tint: #f4eee3;
+  --paper: #fff;
+  --tint: #fff;
   --ink: #332b24;
   --muted: #6b6256;
   --line: #dcd0bd;
@@ -25,7 +25,7 @@ body {
   font: 1rem var(--serif);
 }
 html {
-  background: #e9e2d5;
+  background: #fff;
 }
 button,
 a {
@@ -220,7 +220,7 @@ h2 {
 }
 .memories {
   padding: 60px clamp(12px, 4.4vw, 24px) 76px;
-  background: #fffdf8;
+  background: #fff;
 }
 .gallery-carousel-frame {
   position: relative;
@@ -301,7 +301,7 @@ h2 {
   padding: 6px;
   border: 0;
   border-radius: 3px;
-  background: #fffdf8;
+  background: #fff;
   box-shadow: 0 2px 7px #4b352527;
   -webkit-touch-callout: none;
   -webkit-user-select: none;
@@ -320,7 +320,7 @@ h2 {
   padding: 0 0 3px;
   border: 1px solid #d0c2b3;
   border-radius: 50%;
-  background: #fffdf8;
+  background: #fff;
   color: var(--ink);
   font:
     1.6rem/1 system-ui,
@@ -357,8 +357,8 @@ h2 {
   padding: 22px 12px 16px;
   background: repeating-linear-gradient(
     90deg,
-    #fcfaf5 0 25px,
-    #e7ded1 25px 26px
+    #fff 0 25px,
+    #eee 25px 26px
   );
   border-radius: 4px;
 }
@@ -389,7 +389,7 @@ h2 {
 .photo-card .photo-surface {
   height: auto;
   aspect-ratio: 4 / 5;
-  border: 6px solid #fffdf8;
+  border: 6px solid #fff;
   box-shadow: 0 3px 10px #4b35251f;
   position: relative;
   rotate: -3deg;
@@ -754,7 +754,7 @@ body.modal-open {
   padding: 11px 12px;
   border: 1px solid #b4a693;
   border-radius: 12px;
-  background: #fffdf8;
+  background: #fff;
   color: var(--ink);
   font: inherit;
   font-size: 1rem;
@@ -803,7 +803,7 @@ body.modal-open {
   padding-inline: 23px;
   border-radius: 999px;
   border-color: #b4a693;
-  background: #fffdf8;
+  background: #fff;
   font-size: 0.96rem;
   font-weight: 700;
 }
@@ -817,7 +817,7 @@ body.modal-open {
   padding: 16px 16px 6px;
   border: 1px solid var(--line);
   border-radius: 18px 18px 18px 5px;
-  background: #fffdf8;
+  background: #fff;
 }
 .message:nth-child(even) {
   margin-inline: auto 0;
