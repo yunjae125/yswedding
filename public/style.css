@@ -228,6 +228,46 @@ h2 {
   line-height: 2.3;
   margin: 22px 0;
 }
+.congratulations {
+  margin: 28px auto 0;
+  max-width: 360px;
+  font-size: .9rem;
+}
+.congratulations summary {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--tint);
+  cursor: pointer;
+}
+.congratulations > div { padding: 0 12px; text-align: left; }
+.congratulations h3 { margin: 20px 0 5px; font-size: .88rem; color: var(--accent); }
+.congratulations ul { margin: 0; padding: 0; list-style: none; }
+.congratulations li {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.congratulations li span { flex: 1; }
+.contact-symbols { position: absolute; }
+.congratulations a {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--accent);
+  border-radius: 50%;
+}
+.congratulations a:focus-visible { outline: 2px solid currentColor; }
+.congratulations a:active { background: #eee9e3; }
+.congratulations a svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .signature {
   margin-top: 32px;
   font-size: 1.35rem;
