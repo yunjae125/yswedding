@@ -1,4 +1,3 @@
-// Contact and account sections remain absent until the couple supplies their details.
 const $ = (id) => document.getElementById(id);
 let toastTimer;
 function toast(message) {
@@ -7,12 +6,12 @@ function toast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => ($("toast").hidden = true), 3500);
 }
-async function copy(text) {
+async function copy(text, fallback = "브라우저 주소를 길게 눌러 복사해 주세요.") {
   try {
     await navigator.clipboard.writeText(text);
     toast("복사했습니다.");
   } catch {
-    toast("복사할 수 없습니다. 브라우저 주소를 길게 눌러 복사해 주세요.");
+    toast(fallback);
   }
 }
 const weddingTime = new Date("2027-04-24T11:00:00+09:00");
@@ -83,6 +82,9 @@ $("save-date").onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
   toast("일정 파일을 열어 캘린더에 추가해 주세요.");
 };
+$("copy-account")?.addEventListener("click", () =>
+  copy($("account-number").textContent.trim(), "계좌번호를 길게 눌러 복사해 주세요.")
+);
 $("copy-address").onclick = () =>
   copy("전북특별자치도 군산시 성산면 철새로 56");
 const shareUrl = () => new URL("./", location.href).href;

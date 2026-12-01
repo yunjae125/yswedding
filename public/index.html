@@ -74,10 +74,10 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&family=Great+Vibes&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=20261201-white" />
+    <link rel="stylesheet" href="style.css?v=20261201-map-icons" />
     <script src="photos.js?v=20261120" defer></script>
     <script src="app.js?v=20261120-sharp" defer></script>
-    <script src="features.js?v=20261201-guestbook" defer></script>
+    <script src="features.js?v=20261201-account" defer></script>
   </head>
   <body>
     <main id="top">
@@ -235,38 +235,38 @@
           <p class="eyebrow">LOCATION</p>
           <h2>오시는 길</h2>
           <p class="venue-address">전북특별자치도 군산시 성산면 철새로 56</p>
-          <a
-            class="map-link"
-            href="https://map.naver.com/p/search/%EA%B5%B0%EC%82%B0%20%EC%8A%A4%ED%85%8C%EC%9D%B4%20%EC%9B%A8%EB%94%A9"
-            target="_blank"
-            rel="noopener noreferrer"
-            >네이버 지도에서 보기</a
-          >
+          <a class="venue-map" href="https://map.naver.com/p/search/군산%20스테이웨딩앤호텔?c=14111132.54,4302681.11,16,0,0,0,dh"
+            target="_blank" rel="noopener noreferrer" aria-label="군산 스테이 웨딩 위치를 네이버 지도에서 열기">
+            <img src="venue-map.webp" width="1080" height="615" loading="lazy"
+              alt="금강휴게소 북동쪽, 군산스테이호텔 옆 스테이웨딩앤호텔 위치 약도" />
+            <span class="venue-map-pin" aria-hidden="true">스테이 웨딩</span>
+            <small class="map-credit">지도 © NAVER</small>
+          </a>
           <button class="quiet-button address-copy" id="copy-address">
             주소 복사
           </button>
           <dl class="travel-guide">
             <div>
-              <dt>기차로 오실 때</dt>
+              <dt><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 10h14M12 4v6M8 15h1m6 0h1M8 18l-3 4m11-4 3 4M7 20h10"/></svg>기차</dt>
               <dd>
                 군산역에서 택시로 약 10분, 익산역(KTX·SRT)에서 약 25분입니다.
               </dd>
             </div>
             <div>
-              <dt>버스로 오실 때</dt>
+              <dt><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 12h16M8 6h8M7 19v2m10-2v2M7 16h1m8 0h1"/></svg>버스</dt>
               <dd>
                 군산시외버스터미널에서 택시로 약 10분입니다.<br />시내버스는 터미널 정류장 82번, 경암사거리 정류장 59번을 이용해 주세요. 금강휴게소에서 내려 금강미래체험관 방향으로 약 8분 걸으면 도착합니다.
               </dd>
             </div>
             <div>
-              <dt>자가용으로 오실 때</dt>
+              <dt><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 11 2-6h12l2 6m-16 0h16l1 3v4H3v-4l1-3ZM5 18v2m14-2v2M6 15h2m8 0h2"/></svg>자가용 · 주차</dt>
               <dd>
                 내비게이션에 ‘스테이웨딩앤호텔’ 또는<br />‘군산시 성산면 철새로
                 56’을 검색해 주세요.<br />안내에 따라 야외주차장에 주차한 뒤 예식 시간 동안 순환하는 셔틀버스를 이용해 주세요.
               </dd>
             </div>
             <div>
-              <dt>인천 대절버스</dt>
+              <dt><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="12" rx="3"/><path d="M3 12h18M8 6v6m5-6v6m5-6v6"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>인천 대절버스</dt>
               <dd>오전 7시 경인교대입구역 1번 출구 신한은행 앞에서 출발합니다. 군산 도착 후 웨딩홀 셔틀버스로 갈아타 주세요.<br />돌아가는 버스는 오후 2시, 군산에서 처음 내린 곳에서 출발합니다.</dd>
             </div>
           </dl>
@@ -283,8 +283,13 @@
       <section class="details" id="account" aria-labelledby="account-title">
         <h2 id="account-title">마음 전하실 곳</h2>
         <details>
-          <summary>신랑 측 계좌 보기</summary>
-          <p>국민은행 66130204092695<br />예금주 황윤재</p>
+          <summary>신랑 측 계좌<span class="account-chevron" aria-hidden="true"></span></summary>
+          <div class="account-panel">
+            <div class="account-row">
+              <div>국민은행 · 황윤재<br /><span id="account-number">66130204092695</span></div>
+              <button type="button" id="copy-account" aria-label="신랑 계좌번호 복사">복사</button>
+            </div>
+          </div>
         </details>
       </section>
       <section class="guestbook" id="guestbook">

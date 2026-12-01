@@ -1,9 +1,9 @@
 :root {
   --paper: #fff;
-  --tint: #fff;
+  --tint: #f6f6f5;
   --ink: #332b24;
   --muted: #6b6256;
-  --line: #dcd0bd;
+  --line: #dededb;
   --accent: #77543a;
   --gold: #ffda8b;
   --page-width: 520px;
@@ -25,7 +25,7 @@ body {
   font: 1rem var(--serif);
 }
 html {
-  background: #fff;
+  background: #f0f0ef;
 }
 button,
 a {
@@ -446,11 +446,86 @@ h2 {
   text-align: center;
   padding: 70px clamp(16px, 5vw, 32px);
 }
+#location {
+  border-top: 1px solid var(--line);
+}
+.details + .details {
+  padding-block: clamp(40px, 10vw, 56px);
+}
+.details[aria-labelledby="meal-title"] {
+  margin-inline: clamp(16px, 5vw, 32px);
+  border-radius: 22px;
+  background: var(--tint);
+}
+.details[aria-labelledby="meal-title"] p,
+#account details {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+#account details {
+  max-width: 360px;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: left;
+}
+#account summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: var(--tint);
+  cursor: pointer;
+  list-style: none;
+}
+#account summary::-webkit-details-marker { display: none; }
+.account-chevron {
+  width: 9px;
+  height: 9px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+#account details[open] .account-chevron { transform: rotate(225deg); }
+.account-panel { min-height: 0; overflow: hidden; }
+.account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+}
+#account-number { font-variant-numeric: tabular-nums; user-select: all; }
+#copy-account {
+  padding: 6px 14px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .account-chevron { transition: transform 280ms ease; }
+  #account details::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 300ms ease, opacity 240ms ease,
+      content-visibility 300ms allow-discrete;
+  }
+  #account details[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
 .details-grid {
   display: grid;
   gap: 20px;
-  padding: 24px 0;
-  border-block: 1px solid var(--line);
+  padding: 24px;
+  background: var(--tint);
+  border-radius: 22px;
 }
 .details-grid > div + div {
   border-top: 1px solid var(--line);
@@ -476,18 +551,41 @@ h2 {
   line-height: 1.9;
   word-break: keep-all;
 }
-.map-link {
-  display: inline-grid;
-  place-items: center;
-  min-height: 48px;
-  margin: 15px 0 30px;
-  padding: 9px 22px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 0.87rem;
+.venue-map {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  margin: 18px 0 12px;
 }
-.map-link:hover {
-  background: #5b3e29;
+.venue-map img { display: block; width: 100%; height: auto; }
+.venue-map-pin {
+  position: absolute;
+  left: 57.5%;
+  top: 54%;
+  transform: translate(-50%, -100%);
+  padding: 5px 10px;
+  margin-top: -5px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: white;
+  font: 600 .75rem system-ui, sans-serif;
+}
+.venue-map-pin::after {
+  content: "";
+  position: absolute;
+  top: 100%; left: calc(50% - 5px);
+  border: 5px solid transparent;
+  border-top-color: var(--ink);
+}
+.map-credit {
+  position: absolute;
+  bottom: 6px; right: 10px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: #fffffff0;
+  font: 10px system-ui, sans-serif;
 }
 .travel-guide {
   text-align: left;
@@ -497,7 +595,21 @@ h2 {
   padding: 20px 0;
   border-bottom: 1px solid var(--line);
 }
+.travel-guide dt svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--accent);
+}
 .travel-guide dt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-weight: 500;
   font-size: 0.95rem;
   margin-bottom: 7px;
