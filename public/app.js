@@ -1,10 +1,6 @@
 const grid = document.getElementById("photo-grid");
 const modal = document.getElementById("lightbox");
 const large = document.getElementById("large-photo");
-const galleryTrack = document.getElementById("gallery-track");
-const galleryPrev = document.getElementById("gallery-prev");
-const galleryNext = document.getElementById("gallery-next");
-const galleryPosition = document.getElementById("gallery-position");
 const albumNotes = [
   "창가에 머문 햇살",
   "초록빛으로 기억될 날",
@@ -12,6 +8,8 @@ const albumNotes = [
 ];
 let current = 0;
 let opener = null;
+// The lightbox shows one photo set at a time: the scrapbook or the grid.
+let viewerPhotos = photos;
 function photoBackground(photo, thumbnail = false) {
   return `url("photos/${photo.file}${thumbnail ? "-thumb" : ""}.webp")`;
 }
@@ -63,27 +61,21 @@ function createPhotoButton(photo, index, className) {
   surface.setAttribute("aria-hidden", "true");
   setPhoto(surface, photo, true);
   button.append(surface);
-  button.addEventListener("click", () => {
-    opener = button;
-    show(index);
-    modal.showModal();
-    document.body.classList.add("modal-open");
-  });
+  button.addEventListener("click", () => openViewer(photos, index, button));
   return button;
 }
 
-photos.forEach((photo, index) => {
-  const slide = document.createElement("div");
-  slide.className = "gallery-slide";
-  slide.setAttribute("role", "group");
-  slide.setAttribute("aria-roledescription", "슬라이드");
-  slide.setAttribute(
-    "aria-label",
-    `전체 ${photos.length}장 중 ${index + 1}번째`,
-  );
-  slide.append(createPhotoButton(photo, index, "carousel-photo"));
-  galleryTrack.append(slide);
-});
+function openViewer(set, index, button, sampleStyle = false) {
+  opener = button;
+  viewerPhotos = set;
+  modal.classList.toggle("sample-viewer", sampleStyle);
+  show(index);
+  modal.showModal();
+  // Start focus on the viewer itself so the close button doesn't open with a
+  // focus ring; arrow keys still work and Tab reaches the buttons.
+  modal.focus({ preventScroll: true });
+  document.body.classList.add("modal-open");
+}
 
 albumNotes.forEach((caption, index) => {
   const card = createPhotoButton(photos[index], index, "photo-card");
@@ -95,92 +87,36 @@ albumNotes.forEach((caption, index) => {
   grid.append(card);
 });
 
-const slides = Array.from(galleryTrack.children);
-let galleryDetailsEnabled = false;
-let pendingGalleryIndex = null;
-let galleryScrollTimer;
-function nearestSlide() {
-  const offset = galleryTrack.scrollLeft;
-  return slides.reduce(
-    (nearest, slide, index) =>
-      Math.abs(slide.offsetLeft - offset) <
-      Math.abs(slides[nearest].offsetLeft - offset)
-        ? index
-        : nearest,
-    0,
-  );
-}
-
-function renderGalleryPosition(index) {
-  galleryPrev.setAttribute("aria-disabled", String(index === 0));
-  galleryNext.setAttribute(
-    "aria-disabled",
-    String(index === slides.length - 1),
-  );
-  slides.forEach((slide, position) => {
-    slide.firstElementChild.tabIndex = position === index ? 0 : -1;
-  });
-  const label = `${index + 1} / ${slides.length}`;
-  if (galleryPosition.textContent !== label)
-    galleryPosition.textContent = label;
-  if (galleryDetailsEnabled) enhanceNearbySlides(index);
-}
-
-function enhanceNearbySlides(index) {
-  for (
-    let position = Math.max(0, index - 1);
-    position <= Math.min(slides.length - 1, index + 1);
-    position++
-  ) {
-    enhancePhoto(slides[position].firstElementChild, photos[position]);
-  }
-}
-
-function settleGallery() {
-  pendingGalleryIndex = null;
-  renderGalleryPosition(nearestSlide());
-}
-
-function moveGallery(direction) {
-  const start = pendingGalleryIndex ?? nearestSlide();
-  const index = Math.max(0, Math.min(slides.length - 1, start + direction));
-  if (index === start) return;
-  pendingGalleryIndex = index;
-  galleryTrack.scrollTo({ left: slides[index].offsetLeft });
-}
-
-galleryPrev.addEventListener("click", () => moveGallery(-1));
-galleryNext.addEventListener("click", () => moveGallery(1));
-galleryTrack.addEventListener("keydown", (event) => {
-  if (
-    event.target !== galleryTrack ||
-    !["ArrowLeft", "ArrowRight"].includes(event.key)
-  )
-    return;
-  event.preventDefault();
-  moveGallery(event.key === "ArrowLeft" ? -1 : 1);
-});
-if ("onscrollend" in galleryTrack) {
-  galleryTrack.addEventListener("scrollend", settleGallery);
-} else {
-  galleryTrack.addEventListener(
-    "scroll",
-    () => {
-      clearTimeout(galleryScrollTimer);
-      galleryScrollTimer = setTimeout(settleGallery, 140);
-    },
-    { passive: true },
-  );
-}
-renderGalleryPosition(0);
 whenNearViewport(grid, () => {
   Array.from(grid.children).forEach((card, index) =>
     enhancePhoto(card, photos[index]),
   );
 });
-whenNearViewport(galleryTrack, () => {
-  galleryDetailsEnabled = true;
-  enhanceNearbySlides(nearestSlide());
+
+// Square thumbnail grid; thumbnails load only when the grid nears the screen.
+const photoGalleryGrid = document.getElementById("photo-gallery-grid");
+const gridSurfaces = galleryPhotos.map((photo, index) => {
+  const item = document.createElement("div");
+  item.setAttribute("role", "listitem");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "grid-photo";
+  button.setAttribute("aria-label", `${photo.alt} 크게 보기`);
+  const surface = document.createElement("span");
+  surface.className = "photo-surface";
+  surface.setAttribute("aria-hidden", "true");
+  button.append(surface);
+  button.addEventListener("click", () =>
+    openViewer(galleryPhotos, index, button, true),
+  );
+  item.append(button);
+  photoGalleryGrid.append(item);
+  return surface;
+});
+whenNearViewport(photoGalleryGrid, () => {
+  gridSurfaces.forEach((surface, index) =>
+    setPhoto(surface, galleryPhotos[index], true),
+  );
 });
 
 const swipeSurface = large.parentElement;
@@ -198,8 +134,10 @@ function clearSlide() {
   large.style.transform = "";
 }
 function updateCounter() {
-  document.getElementById("counter").textContent =
-    `${current + 1} / ${photos.length}`;
+  const total = viewerPhotos.length;
+  document.getElementById("counter").textContent = `${current + 1} / ${total}`;
+  document.getElementById("viewer-count").textContent =
+    `${current + 1}/${total}`;
 }
 function prepareSlides() {
   clearSlide();
@@ -212,7 +150,9 @@ function prepareSlides() {
     layer.setAttribute("aria-hidden", "true");
     setPhoto(
       layer,
-      photos[(current + direction + photos.length) % photos.length],
+      viewerPhotos[
+        (current + direction + viewerPhotos.length) % viewerPhotos.length
+      ],
     );
     Object.assign(layer.style, {
       position: "absolute",
@@ -259,27 +199,42 @@ function settleSlides(dx, width, direction) {
   Promise.all(slideAnimations.map((animation) => animation.finished))
     .then(() => {
       if (version !== slideVersion) return;
-      current = (current + direction + photos.length) % photos.length;
-      setPhoto(large, photos[current]);
+      current =
+        (current + direction + viewerPhotos.length) % viewerPhotos.length;
+      setPhoto(large, viewerPhotos[current]);
       updateCounter();
       clearSlide();
     })
     .catch(() => {});
 }
 function show(i) {
-  const target = (i + photos.length) % photos.length;
+  const target = (i + viewerPhotos.length) % viewerPhotos.length;
   if (modal.open && target !== current) {
     const width = prepareSlides();
     settleSlides(0, width, i < current ? -1 : 1);
   } else {
     clearSlide();
     current = target;
-    setPhoto(large, photos[current]);
+    setPhoto(large, viewerPhotos[current]);
     updateCounter();
   }
 }
 
 document.getElementById("close").onclick = () => modal.close();
+document.getElementById("viewer-done").onclick = () => modal.close();
+// The grid viewer is inset like a card: a tap on the dimmed edge closes it.
+modal.addEventListener("click", (event) => {
+  if (event.target !== modal || !modal.classList.contains("sample-viewer"))
+    return;
+  const box = modal.getBoundingClientRect();
+  if (
+    event.clientX < box.left ||
+    event.clientX > box.right ||
+    event.clientY < box.top ||
+    event.clientY > box.bottom
+  )
+    modal.close();
+});
 document.getElementById("prev").onclick = () => show(current - 1);
 document.getElementById("next").onclick = () => show(current + 1);
 modal.addEventListener("close", () => {
@@ -376,9 +331,9 @@ window.addEventListener("resize", () => {
     { threshold: 0, rootMargin: "0px 0px -100px 0px" },
   );
   const selector =
-    ".invitation > *, .gallery-carousel, .photo-card, .photo-note, .details > .eyebrow, .details > h2, .details-grid > div, .calendar-block, .location-block > *, .guestbook > h2, .share-section > *";
+    ".invitation > *, .photo-card, .photo-note, .photo-gallery > *, .details > .eyebrow, .details > h2, .details-grid > div, .calendar-block, .location-block > *, .guestbook > h2, .share-section > *";
   document.querySelectorAll(selector).forEach((element) => {
-    const frames = element.classList.contains("gallery-carousel")
+    const frames = element.matches(".photo-gallery-grid")
       ? [{ opacity: 0 }, { opacity: 1 }]
       : [
           { opacity: 0, transform: "translateY(30px)" },
@@ -417,7 +372,7 @@ window.addEventListener("resize", () => {
 
 // Background surfaces keep the native image menu from receiving gallery gestures.
 const photoSelector =
-  ".hero-photo, .carousel-photo, .photo-card, .viewer-image";
+  ".hero-photo, .photo-card, .grid-photo, .viewer-image";
 for (const eventName of ["contextmenu", "dragstart"]) {
   document.addEventListener(eventName, (event) => {
     if (event.target instanceof Element && event.target.closest(photoSelector))

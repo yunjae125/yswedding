@@ -286,143 +286,6 @@ h2 {
   padding: 42px clamp(12px, 4.4vw, 24px);
   background: var(--tint);
 }
-.memories {
-  padding: 60px clamp(12px, 4.4vw, 24px) 76px;
-  background: #fff;
-}
-.gallery-carousel-frame {
-  position: relative;
-  --heart-space: 48px;
-  padding-block-start: var(--heart-space);
-}
-.gallery-hearts {
-  position: absolute;
-  inset: 0 12% auto auto;
-  width: 46px;
-  height: 36px;
-  pointer-events: none;
-  z-index: 1;
-}
-.gallery-hearts span {
-  --heart-color: #ae6a61;
-  position: absolute;
-  top: 17px;
-  left: 8px;
-  width: 12px;
-  height: 12px;
-  background: var(--heart-color);
-  rotate: -58deg;
-  filter: drop-shadow(1px 2px 1px #74473e30);
-}
-.gallery-hearts span + span {
-  --heart-color: #c9867d;
-  top: 6px;
-  left: 28px;
-  width: 10px;
-  height: 10px;
-  rotate: -29deg;
-}
-.gallery-hearts span::before,
-.gallery-hearts span::after {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: var(--heart-color);
-}
-.gallery-hearts span::before {
-  top: -50%;
-  left: 0;
-}
-.gallery-hearts span::after {
-  top: 0;
-  left: 50%;
-}
-.gallery-track {
-  position: relative;
-  display: flex;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  touch-action: manipulation;
-}
-.gallery-track::-webkit-scrollbar {
-  display: none;
-}
-.gallery-track:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-.gallery-slide {
-  flex: 0 0 100%;
-  min-width: 0;
-  padding: 6px 0;
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
-}
-.carousel-photo {
-  display: block;
-  width: min(75%, 330px);
-  aspect-ratio: 3 / 4;
-  margin: 0 auto;
-  padding: 6px;
-  border: 0;
-  border-radius: 3px;
-  background: #fff;
-  box-shadow: 0 2px 7px #4b352527;
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  user-select: none;
-  touch-action: manipulation;
-}
-.gallery-arrow {
-  position: absolute;
-  z-index: 1;
-  top: calc(50% + var(--heart-space) / 2);
-  translate: 0 -50%;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0 0 3px;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  font:
-    1.6rem/1 system-ui,
-    sans-serif;
-  touch-action: manipulation;
-}
-.gallery-arrow:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -3px;
-}
-.gallery-arrow[aria-disabled="true"] {
-  opacity: 0.45;
-  cursor: default;
-}
-#gallery-prev {
-  inset-inline-start: 0;
-}
-#gallery-next {
-  inset-inline-end: 0;
-}
-.gallery-position {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .gallery-track {
-    scroll-behavior: smooth;
-  }
-}
 .photo-grid {
   display: grid;
   gap: 9px;
@@ -514,6 +377,54 @@ h2 {
     transform: scale(1.05);
   }
 }
+/* 3열 정사각 그리드 갤러리 */
+.photo-gallery {
+  padding: 48px 0;
+  text-align: center;
+  background: #fff;
+}
+.photo-gallery h2 {
+  margin: 0;
+  font:
+    400 1.125rem/1.75rem system-ui,
+    -apple-system,
+    sans-serif;
+}
+.photo-gallery-sub {
+  margin: 0 0 24px;
+  font:
+    300 1rem/1.375rem system-ui,
+    -apple-system,
+    sans-serif;
+}
+.photo-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5px;
+}
+.grid-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--tint);
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+.grid-photo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .grid-photo:hover .photo-surface {
+    transform: scale(1.04);
+  }
+}
+
 .details {
   text-align: center;
   padding: 70px clamp(16px, 5vw, 32px);
@@ -770,13 +681,15 @@ dialog[open] {
 #lightbox button:focus-visible {
   outline-color: var(--gold);
 }
+#lightbox:focus {
+  outline: none;
+}
 .viewer-image {
   flex: 1;
   min-height: 0;
   display: flex;
   justify-content: center;
   overflow: hidden;
-  padding: 0 8px;
 }
 .viewer-photo {
   width: 100%;
@@ -795,6 +708,89 @@ dialog[open] {
     0.7rem Arial,
     sans-serif;
   letter-spacing: 0.2em;
+}
+.viewer-footer {
+  display: none;
+}
+
+/* 그리드 갤러리에서 열린 뷰어: 휴대폰에서는 사진이 가로로 꽉 차고,
+   넓은 화면에서는 청첩장 폭 정도의 세로 카드로 보입니다. */
+#lightbox.sample-viewer {
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+  background: #000;
+}
+/* 카드 바깥(넓은 화면의 양옆)도 검게 가려 뒤 페이지가 비치지 않게 합니다. */
+#lightbox.sample-viewer::backdrop {
+  background: #000;
+}
+#lightbox.sample-viewer .viewer-top {
+  position: absolute;
+  z-index: 1;
+  top: 4px;
+  right: 4px;
+  min-height: 0;
+  padding: 0;
+}
+#lightbox.sample-viewer #close {
+  width: 44px;
+  height: 44px;
+  font-size: 1.6rem;
+  opacity: 0.7;
+}
+#lightbox.sample-viewer #counter,
+#lightbox.sample-viewer .viewer-caption {
+  display: none;
+}
+#lightbox.sample-viewer .viewer-controls {
+  min-height: 0;
+  margin-bottom: max(12px, env(safe-area-inset-bottom));
+}
+/* 사진이 화면 높이를 다 쓰도록 하단 바는 사진 위에 띄웁니다. */
+#lightbox.sample-viewer .viewer-footer {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 24px 24px max(12px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.35));
+  font:
+    0.875rem system-ui,
+    sans-serif;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}
+#lightbox.sample-viewer .viewer-footer > * {
+  pointer-events: auto;
+}
+#lightbox.sample-viewer .viewer-top {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
+}
+#viewer-done {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+}
+#viewer-done:focus-visible {
+  outline-color: var(--gold);
+}
+/* 터치 기기에서는 샘플처럼 화살표 없이 스와이프로 넘기고, 화면낭독기용 버튼만 남깁니다. */
+@media (pointer: coarse) {
+  #lightbox.sample-viewer .viewer-controls {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 body.modal-open {
   overflow: hidden;
@@ -884,11 +880,55 @@ body.modal-open {
   background: var(--accent);
   color: white;
 }
+/* 예식까지 남은 시간: 알약 모양 문구 + 초 단위로 흐르는 타이머 */
 .countdown {
-  font-size: 13px;
-  line-height: 1.9;
-  margin: 27px -8px 20px;
+  margin: 30px 0 26px;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+}
+.countdown-message {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 32px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   word-break: keep-all;
+}
+.countdown-message strong {
+  font-weight: 700;
+}
+.countdown-timer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+.countdown-timer > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 2.75rem;
+}
+.countdown-value {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.countdown-unit {
+  font-size: 8px;
+  line-height: 12px;
+  letter-spacing: 0.02em;
+}
+.countdown-colon {
+  padding-top: 4px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.75rem;
 }
 .address-copy {
   display: block;

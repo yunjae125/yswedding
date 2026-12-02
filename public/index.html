@@ -75,10 +75,10 @@
       rel="stylesheet"
     />
     <link rel="preload" as="font" type="font/ttf" href="GreatVibes-Regular.ttf" crossorigin />
-    <link rel="stylesheet" href="style.css?v=20261201-cover-controls" />
-    <script src="photos.js?v=20261120" defer></script>
-    <script src="app.js?v=20261120-sharp" defer></script>
-    <script src="features.js?v=20261201-cover-controls" defer></script>
+    <link rel="stylesheet" href="style.css?v=20261202-countdown" />
+    <script src="photos.js?v=20261202-grid-only" defer></script>
+    <script src="app.js?v=20261202-viewer-backdrop" defer></script>
+    <script src="features.js?v=20261202-countdown" defer></script>
   </head>
   <body>
     <main id="top">
@@ -178,46 +178,18 @@
       <section class="story-album" id="story" aria-label="함께 담은 순간들">
         <div id="photo-grid" class="photo-grid"></div>
       </section>
-      <section class="memories" id="gallery" aria-label="사진 갤러리">
+      <section
+        class="photo-gallery"
+        id="gallery"
+        aria-labelledby="photo-gallery-title"
+      >
+        <h2 id="photo-gallery-title" lang="en">GALLERY</h2>
+        <p class="photo-gallery-sub" aria-hidden="true">갤러리</p>
         <div
-          class="gallery-carousel"
-          role="region"
-          aria-roledescription="슬라이드 갤러리"
-          aria-label="웨딩 사진"
-        >
-          <div class="gallery-carousel-frame">
-            <div class="gallery-hearts" aria-hidden="true">
-              <span></span><span></span>
-            </div>
-            <button
-              id="gallery-prev"
-              class="gallery-arrow"
-              type="button"
-              aria-label="갤러리 이전 사진"
-              aria-controls="gallery-track"
-              aria-disabled="true"
-            >
-              ‹
-            </button>
-            <button
-              id="gallery-next"
-              class="gallery-arrow"
-              type="button"
-              aria-label="갤러리 다음 사진"
-              aria-controls="gallery-track"
-            >
-              ›
-            </button>
-            <div
-              id="gallery-track"
-              class="gallery-track"
-              tabindex="0"
-              role="group"
-              aria-label="좌우로 넘기는 사진"
-            ></div>
-          </div>
-          <p class="gallery-position" id="gallery-position" role="status"></p>
-        </div>
+          id="photo-gallery-grid"
+          class="photo-gallery-grid"
+          role="list"
+        ></div>
       </section>
       <section class="details" id="location">
         <p class="eyebrow">OUR WEDDING DAY</p>
@@ -257,7 +229,35 @@
             </thead>
             <tbody id="calendar-days"></tbody>
           </table>
-          <p id="countdown" class="countdown"></p>
+          <div class="countdown">
+            <p id="countdown" class="countdown-message"></p>
+            <div
+              id="countdown-timer"
+              class="countdown-timer"
+              role="timer"
+              aria-label="예식까지 남은 시간"
+            >
+              <div>
+                <span id="countdown-days" class="countdown-value">0</span
+                ><span class="countdown-unit" lang="en">DAYS</span>
+              </div>
+              <span class="countdown-colon" aria-hidden="true">:</span>
+              <div>
+                <span id="countdown-hours" class="countdown-value">0</span
+                ><span class="countdown-unit" lang="en">HOUR</span>
+              </div>
+              <span class="countdown-colon" aria-hidden="true">:</span>
+              <div>
+                <span id="countdown-minutes" class="countdown-value">0</span
+                ><span class="countdown-unit" lang="en">MIN</span>
+              </div>
+              <span class="countdown-colon" aria-hidden="true">:</span>
+              <div>
+                <span id="countdown-seconds" class="countdown-value">0</span
+                ><span class="countdown-unit" lang="en">SEC</span>
+              </div>
+            </div>
+          </div>
           <button class="quiet-button" id="save-date">
             내 캘린더에 일정 저장
           </button>
@@ -409,7 +409,7 @@
       <div>yunjae & sojung</div>
       <span>우리의 시작을 함께해 주셔서 감사합니다.</span>
     </footer>
-    <dialog id="lightbox" aria-label="웨딩 사진 크게 보기">
+    <dialog id="lightbox" aria-label="웨딩 사진 크게 보기" tabindex="-1">
       <div class="viewer-top">
         <span id="counter" aria-live="polite"></span
         ><button id="close" aria-label="사진 닫기">×</button>
@@ -424,8 +424,12 @@
       </div>
       <div class="viewer-controls">
         <button id="prev" aria-label="이전 사진">‹</button
-        ><span>OUR MOMENTS</span
+        ><span class="viewer-caption">OUR MOMENTS</span
         ><button id="next" aria-label="다음 사진">›</button>
+      </div>
+      <div class="viewer-footer">
+        <span id="viewer-count" aria-hidden="true"></span
+        ><button type="button" id="viewer-done">닫기</button>
       </div>
     </dialog>
     <dialog

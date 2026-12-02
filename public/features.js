@@ -15,28 +15,73 @@ async function copy(text, fallback = "브라우저 주소를 길게 눌러 복�
   }
 }
 const weddingTime = new Date("2027-04-24T11:00:00+09:00");
-function updateCountdown() {
-  const today = new Date();
+const countdownValues = ["days", "hours", "minutes", "seconds"].map((unit) =>
+  $(`countdown-${unit}`),
+);
+let shownDays;
+
+// Calendar days in Seoul, so the message reads like a D-day count.
+function daysUntilWeddingDate(now) {
   const seoulDate = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Seoul",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).format(today);
-  const days = Math.round(
+  }).format(now);
+  return Math.round(
     (Date.parse("2027-04-24T00:00:00+09:00") -
       Date.parse(seoulDate + "T00:00:00+09:00")) /
       86400000,
   );
-  $("countdown").textContent =
-    days > 0
-      ? `윤재와 소정의 결혼식이 ${days}일 남았습니다.`
-      : days === 0
+}
+
+function renderCountdownMessage(days) {
+  const message = $("countdown");
+  if (days > 0) {
+    const heart = document.createElement("span");
+    heart.setAttribute("aria-hidden", "true");
+    heart.textContent = "❤️";
+    const count = document.createElement("strong");
+    count.textContent = `${days}일`;
+    message.replaceChildren("윤재 ", heart, " 소정 결혼식이 ", count, " 남았습니다.");
+  } else {
+    message.textContent =
+      days === 0
         ? "오늘, 저희 결혼식에 초대합니다."
         : "저희의 시작을 함께해 주셔서 감사합니다.";
+  }
 }
-updateCountdown();
-setInterval(updateCountdown, 60000);
+
+// Returns whether the ceremony is still ahead, i.e. the timer keeps ticking.
+function updateCountdown() {
+  const now = new Date();
+  const days = daysUntilWeddingDate(now);
+  if (days !== shownDays) {
+    shownDays = days;
+    renderCountdownMessage(days);
+  }
+  const remaining = weddingTime - now;
+  $("countdown-timer").hidden = remaining <= 0;
+  if (remaining <= 0) return false;
+  const seconds = Math.floor(remaining / 1000);
+  const parts = [
+    Math.floor(seconds / 86400),
+    Math.floor(seconds / 3600) % 24,
+    Math.floor(seconds / 60) % 60,
+    seconds % 60,
+  ];
+  countdownValues.forEach((element, index) => {
+    const text = String(parts[index]);
+    if (element.textContent !== text) element.textContent = text;
+  });
+  return true;
+}
+
+(function tick() {
+  const running = updateCountdown();
+  // Land each update just after the second turns over.
+  setTimeout(tick, running ? 1000 - (Date.now() % 1000) + 10 : 60000);
+})();
 for (let row = 0; row < 5; row++) {
   const tr = document.createElement("tr");
   for (let col = 0; col < 7; col++) {
