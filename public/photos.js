@@ -1,19 +1,3 @@
-// The first three are the scrapbook cards, in order.
-const photos = [
-  { file: "childhood-1", alt: "빨간 의자에 앉아 웃는 어린 시절 사진" },
-  { file: "childhood-2", alt: "놀이터 흔들다리에 걸터앉은 어린 시절 사진" },
-  { file: "garden", alt: "초록빛 정원에 나란히 선 윤재와 소정" },
-  { file: "window", alt: "햇살이 드는 창가에서 마주 보는 두 사람" },
-  { file: "portrait-sojung", alt: "드레스를 입은 소정" },
-  { file: "portrait-yunjae", alt: "부케를 든 윤재" },
-  { file: "sofa", alt: "소파에 나란히 앉은 두 사람" },
-  { file: "walk", alt: "숲길에 함께 선 두 사람" },
-  { file: "veil", alt: "베일 아래에서 마주한 두 사람" },
-  { file: "grass", alt: "잔디에 나란히 앉은 두 사람" },
-  { file: "shore", alt: "노을빛 바닷가에서 손을 잡은 두 사람" },
-  { file: "embrace", alt: "해 질 무렵 바닷가에서 서로를 안은 두 사람" },
-];
-
 // 3열 그리드 갤러리. public/photos/gallery/NN.webp(긴 변 1600px)와
 // NN-thumb.webp(420px 정사각)를 짝으로 둡니다. 배열 순서가 화면 순서입니다.
 const galleryPhotos = [

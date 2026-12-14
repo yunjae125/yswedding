@@ -1,16 +1,8 @@
-const grid = document.getElementById("photo-grid");
 const modal = document.getElementById("lightbox");
 const large = document.getElementById("large-photo");
-// One note per scrapbook card, matching photos[0..2].
-const albumNotes = [
-  "빨간 의자 위 작은 미소",
-  "흔들다리 위 개구쟁이",
-  "초록빛으로 기억될 날",
-];
 let current = 0;
 let opener = null;
-// The lightbox shows one photo set at a time: the scrapbook or the grid.
-let viewerPhotos = photos;
+let viewerPhotos = galleryPhotos;
 function photoBackground(photo, thumbnail = false) {
   return `url("photos/${photo.file}${thumbnail ? "-thumb" : ""}.webp")`;
 }
@@ -18,21 +10,6 @@ function photoBackground(photo, thumbnail = false) {
 function setPhoto(element, photo, thumbnail = false) {
   element.style.backgroundImage = photoBackground(photo, thumbnail);
   if (!thumbnail) element.setAttribute("aria-label", photo.alt);
-}
-
-function enhancePhoto(button, photo) {
-  const surface = button.firstElementChild;
-  if (surface.dataset.detailed) return;
-  surface.dataset.detailed = "true";
-  const thumbnail = photoBackground(photo, true);
-  const full = photoBackground(photo);
-  const responsive = `image-set(${thumbnail} 1x, ${full} 2x)`;
-  // Keep the thumbnail underneath while the detailed photo loads.
-  surface.style.backgroundImage = CSS.supports("background-image", responsive)
-    ? `${responsive}, ${thumbnail}`
-    : window.devicePixelRatio > 1
-      ? `${full}, ${thumbnail}`
-      : thumbnail;
 }
 
 function whenNearViewport(element, loadDetails) {
@@ -51,21 +28,6 @@ function whenNearViewport(element, loadDetails) {
   observer.observe(element);
 }
 
-function createPhotoButton(photo, index, className) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = className;
-  button.setAttribute("aria-label", `${photo.alt} 크게 보기`);
-
-  const surface = document.createElement("span");
-  surface.className = "photo-surface";
-  surface.setAttribute("aria-hidden", "true");
-  setPhoto(surface, photo, true);
-  button.append(surface);
-  button.addEventListener("click", () => openViewer(photos, index, button));
-  return button;
-}
-
 function openViewer(set, index, button, sampleStyle = false) {
   opener = button;
   viewerPhotos = set;
@@ -77,22 +39,6 @@ function openViewer(set, index, button, sampleStyle = false) {
   modal.focus({ preventScroll: true });
   document.body.classList.add("modal-open");
 }
-
-albumNotes.forEach((caption, index) => {
-  const card = createPhotoButton(photos[index], index, "photo-card");
-  const note = document.createElement("span");
-  note.className = "photo-note";
-  note.setAttribute("aria-hidden", "true");
-  note.textContent = caption;
-  card.append(note);
-  grid.append(card);
-});
-
-whenNearViewport(grid, () => {
-  Array.from(grid.children).forEach((card, index) =>
-    enhancePhoto(card, photos[index]),
-  );
-});
 
 // Square thumbnail grid; thumbnails load only when the grid nears the screen.
 const photoGalleryGrid = document.getElementById("photo-gallery-grid");
@@ -337,7 +283,7 @@ window.addEventListener("resize", () => {
     { threshold: 0, rootMargin: "0px 0px -100px 0px" },
   );
   const selector =
-    ".invitation > *, .photo-card, .photo-note, .photo-gallery > *, .details > .eyebrow, .details > h2, .details-grid > div, .calendar-block, .location-block > *, .guestbook > h2, .share-section > *";
+    ".invitation > *, .photo-gallery > *, .details > .eyebrow, .details > h2, .details-grid > div, .calendar-block, .location-block > *, .guestbook > h2, .share-section > *";
   document.querySelectorAll(selector).forEach((element) => {
     const frames = element.matches(".photo-gallery-grid")
       ? [{ opacity: 0 }, { opacity: 1 }]
@@ -347,7 +293,7 @@ window.addEventListener("resize", () => {
         ];
     const animation = element.animate(frames, {
       duration: 1450,
-      delay: element.classList.contains("photo-note") ? 250 : 80,
+      delay: 80,
       easing: "cubic-bezier(0.45, 0, 0.35, 1)",
       fill: "both",
     });
@@ -380,7 +326,7 @@ window.addEventListener("resize", () => {
 
 // Background surfaces keep the native image menu from receiving gallery gestures.
 const photoSelector =
-  ".hero-photo, .photo-card, .grid-photo, .viewer-image";
+  ".hero-photo, .grid-photo, .viewer-image";
 for (const eventName of ["contextmenu", "dragstart"]) {
   document.addEventListener(eventName, (event) => {
     if (event.target instanceof Element && event.target.closest(photoSelector))

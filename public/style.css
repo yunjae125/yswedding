@@ -7,7 +7,8 @@
   --accent: #77543a;
   --gold: #ffda8b;
   --page-width: 520px;
-  --serif: "Gowun Batang", "AppleMyungjo", serif;
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --display: "Cormorant Garamond", Georgia, serif;
 }
 
@@ -23,7 +24,7 @@ body {
   margin: 0 auto;
   background: var(--paper);
   color: var(--ink);
-  font: 1rem var(--serif);
+  font: 1rem var(--sans);
 }
 html {
   background: #f0f0ef;
@@ -60,8 +61,7 @@ section[id] {
   min-height: 44px;
   padding-inline: 2px;
   font:
-    0.81rem system-ui,
-    sans-serif;
+    0.81rem var(--sans);
   color: var(--muted);
 }
 .site-nav a:hover {
@@ -74,7 +74,6 @@ section[id] {
   text-align: center;
 }
 .hero-photo,
-.photo-card,
 .viewer-image {
   position: relative;
   -webkit-touch-callout: none;
@@ -104,7 +103,7 @@ section[id] {
   text-shadow: 0 1px 8px #0006;
 }
 .cover-type time, .cover-type p {
-  font: 300 clamp(.65rem, 2.8vw, .94rem) system-ui, sans-serif;
+  font: 300 clamp(.65rem, 2.8vw, .94rem) var(--sans);
   letter-spacing: .22em;
 }
 .cover-type time { display: flex; align-items: center; justify-content: center; gap: .7em; }
@@ -211,8 +210,7 @@ section[id] {
   margin: 0 0 16px;
   color: var(--accent);
   font:
-    600 0.67rem system-ui,
-    sans-serif;
+    600 0.67rem var(--sans);
   letter-spacing: 0.28em;
 }
 h2 {
@@ -282,88 +280,6 @@ h2 {
   margin-inline: 8px;
 }
 
-.story-album {
-  padding: 42px clamp(12px, 4.4vw, 24px);
-  background: var(--tint);
-}
-.photo-grid {
-  display: grid;
-  gap: 9px;
-  padding: 22px 12px 16px;
-  background: repeating-linear-gradient(
-    90deg,
-    #fff 0 25px,
-    #eee 25px 26px
-  );
-  border-radius: 4px;
-}
-.photo-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 12px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  text-align: left;
-  margin: 5px 0 20px;
-}
-.photo-card:nth-child(2) {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
-  text-align: right;
-}
-.photo-card:nth-child(2) .photo-surface {
-  grid-column: 2;
-  grid-row: 1;
-}
-.photo-card:nth-child(2) .photo-note {
-  grid-column: 1;
-  grid-row: 1;
-}
-.photo-card .photo-surface {
-  height: auto;
-  aspect-ratio: 4 / 5;
-  border: 6px solid #fff;
-  box-shadow: 0 3px 10px #4b35251f;
-  position: relative;
-  rotate: -3deg;
-}
-.photo-card:nth-child(2) .photo-surface {
-  rotate: 3deg;
-}
-.photo-card:nth-child(3) .photo-surface {
-  rotate: -2deg;
-}
-.photo-card .photo-surface::after {
-  content: "";
-  position: absolute;
-  inset-block-start: -11px;
-  inset-inline-start: 32%;
-  width: 36%;
-  height: 15px;
-  background: #d7c5aeac;
-  rotate: 5deg;
-}
-.photo-card:nth-child(2) .photo-surface::after {
-  background: #bec5b8ba;
-}
-.photo-card:nth-child(3) .photo-surface::after {
-  background: #dac2b5c2;
-}
-.photo-note {
-  justify-self: start;
-  padding: 6px 8px;
-  background: #eee4d8;
-  font-size: clamp(0.82rem, 3.8vw, 1rem);
-  line-height: 1.5;
-  word-break: keep-all;
-}
-.photo-card:nth-child(2) .photo-note {
-  justify-self: end;
-  background: #e4e7dc;
-}
-
 .photo-surface {
   display: block;
   width: 100%;
@@ -371,11 +287,6 @@ h2 {
   background: center / cover no-repeat;
   pointer-events: none;
   transition: transform 0.45s ease;
-}
-@media (hover: hover) {
-  .photo-card:hover .photo-surface {
-    transform: scale(1.05);
-  }
 }
 /* 3열 정사각 그리드 갤러리 */
 .photo-gallery {
@@ -386,16 +297,12 @@ h2 {
 .photo-gallery h2 {
   margin: 0;
   font:
-    400 1.125rem/1.75rem system-ui,
-    -apple-system,
-    sans-serif;
+    400 1.125rem/1.75rem var(--sans);
 }
 .photo-gallery-sub {
   margin: 0 0 24px;
   font:
-    300 1rem/1.375rem system-ui,
-    -apple-system,
-    sans-serif;
+    300 1rem/1.375rem var(--sans);
 }
 .photo-gallery-grid {
   display: grid;
@@ -473,21 +380,57 @@ h2 {
 }
 #account details[open] .account-chevron { transform: rotate(225deg); }
 .account-panel { min-height: 0; overflow: hidden; }
+.account-entry { padding: 18px 20px 20px; }
+.account-holder {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+.account-holder span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.account-holder strong {
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
 .account-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 16px 20px;
-}
-#account-number { font-variant-numeric: tabular-nums; user-select: all; }
-#copy-account {
-  padding: 6px 14px;
-  min-height: 44px;
-  border: 1px solid var(--line);
+  gap: 8px;
+  padding: 4px 4px 4px 16px;
   border-radius: 10px;
+  background: var(--tint);
+}
+.account-number {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.account-number span { user-select: all; }
+.account-copy {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
   color: var(--ink);
-  background: white;
+  background: transparent;
+}
+.account-copy:active { background: #eee9e3; }
+.account-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.account-copy svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 @media (prefers-reduced-motion: no-preference) {
   .account-chevron { transition: transform 280ms ease; }
@@ -553,7 +496,7 @@ h2 {
   border-radius: 12px;
   background: var(--ink);
   color: white;
-  font: 600 .75rem system-ui, sans-serif;
+  font: 600 .75rem var(--sans);
 }
 .venue-map-pin::after {
   content: "";
@@ -568,7 +511,7 @@ h2 {
   padding: 2px 5px;
   border-radius: 5px;
   background: #fffffff0;
-  font: 10px system-ui, sans-serif;
+  font: 10px var(--sans);
 }
 .travel-guide {
   text-align: left;
@@ -604,6 +547,13 @@ h2 {
   line-height: 1.95;
   word-break: keep-all;
 }
+.travel-guide dd p { margin: 0; }
+/* "어떻게 오시면 - 어디서 내리는지" headline above its route lines. */
+.travel-guide .travel-route {
+  color: var(--ink);
+  font-weight: 600;
+}
+.travel-guide p + .travel-route { margin-top: 12px; }
 .charter-plate {
   white-space: nowrap;
   color: var(--ink);
@@ -759,8 +709,7 @@ dialog[open] {
   padding: 24px 24px max(12px, env(safe-area-inset-bottom));
   background: linear-gradient(transparent, rgb(0 0 0 / 0.35));
   font:
-    0.875rem system-ui,
-    sans-serif;
+    0.875rem var(--sans);
   text-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
   pointer-events: none;
 }
@@ -836,8 +785,7 @@ body.modal-open {
   justify-content: center;
   gap: 0.4em;
   font:
-    500 32px "Gowun Batang",
-    serif;
+    500 32px var(--sans);
   margin: 0 0 23px;
 }
 .month-title span {
@@ -856,7 +804,7 @@ body.modal-open {
   table-layout: fixed;
 }
 .calendar th {
-  font-family: "Gowun Batang", serif;
+  font-family: var(--sans);
   font-weight: 400;
   font-size: 12px;
   padding-bottom: 17px;
@@ -883,7 +831,7 @@ body.modal-open {
 /* 예식까지 남은 시간: 알약 모양 문구 + 초 단위로 흐르는 타이머 */
 .countdown {
   margin: 30px 0 26px;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--sans);
   color: var(--ink);
 }
 .countdown-message {
@@ -1008,8 +956,7 @@ body.modal-open {
   gap: 4px 8px;
   color: var(--muted);
   font:
-    0.72rem/1.6 system-ui,
-    sans-serif;
+    0.72rem/1.6 var(--sans);
 }
 .guestbook-meta p {
   margin: 0;
@@ -1173,8 +1120,7 @@ body.modal-open {
   border-radius: 0;
   padding: 13px;
   font:
-    16px/1.7 "Gowun Batang",
-    serif;
+    16px/1.7 var(--sans);
   color: var(--ink);
   margin-top: 9px;
 }

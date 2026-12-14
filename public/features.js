@@ -127,8 +127,11 @@ $("save-date").onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
   toast("일정 파일을 열어 캘린더에 추가해 주세요.");
 };
-$("copy-account")?.addEventListener("click", () =>
-  copy($("account-number").textContent.trim(), "계좌번호를 길게 눌러 복사해 주세요.")
+// Copies digits only, so the number pastes cleanly into any banking app.
+document.querySelectorAll(".account-copy").forEach((button) =>
+  button.addEventListener("click", () =>
+    copy(button.dataset.account, "계좌번호를 길게 눌러 복사해 주세요."),
+  ),
 );
 $("copy-address").onclick = () =>
   copy("전북특별자치도 군산시 성산면 철새로 56");
