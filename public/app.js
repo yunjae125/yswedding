@@ -283,7 +283,7 @@ window.addEventListener("resize", () => {
     { threshold: 0, rootMargin: "0px 0px -100px 0px" },
   );
   const selector =
-    ".invitation > *, .photo-gallery > *, .details > .eyebrow, .details > h2, .details-grid > div, .calendar-block, .location-block > *, .guestbook > h2, .share-section > *";
+    ".invitation > *, .letter-story > *, .photo-gallery > *, .details > .eyebrow, .details > h2, .details-grid > div, .calendar-block, .location-block > *, .guestbook > h2, .share-section > *";
   document.querySelectorAll(selector).forEach((element) => {
     const frames = element.matches(".photo-gallery-grid")
       ? [{ opacity: 0 }, { opacity: 1 }]
@@ -324,9 +324,31 @@ window.addEventListener("resize", () => {
   window.addEventListener("beforeprint", revealAll);
 })();
 
+// The two photos wait inside the envelope and rise once, the first time the
+// envelope is well on screen. Without motion support they simply show.
+(() => {
+  const envelope = document.querySelector(".envelope");
+  if (
+    !envelope ||
+    !("IntersectionObserver" in window) ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+    return;
+  envelope.classList.add("is-closed");
+  const watcher = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      watcher.disconnect();
+      envelope.classList.remove("is-closed");
+    },
+    { threshold: 0.6 },
+  );
+  watcher.observe(envelope);
+})();
+
 // Background surfaces keep the native image menu from receiving gallery gestures.
 const photoSelector =
-  ".hero-photo, .grid-photo, .viewer-image";
+  ".hero-photo, .grid-photo, .viewer-image, .letter-photo";
 for (const eventName of ["contextmenu", "dragstart"]) {
   document.addEventListener(eventName, (event) => {
     if (event.target instanceof Element && event.target.closest(photoSelector))

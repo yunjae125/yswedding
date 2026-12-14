@@ -283,6 +283,104 @@ h2 {
   margin-inline: 8px;
 }
 
+/* A letter from the two of them: their childhood photos tucked into an envelope, then the note. */
+.letter-story {
+  --hand: "Nanum Pen Script", cursive;
+  padding: 64px clamp(16px, 5vw, 32px) 64px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+.envelope {
+  position: relative;
+  width: min(88%, 320px);
+  aspect-ratio: 3 / 2;
+  margin: 96px auto 0;
+}
+/* Back of the envelope, seen inside the open pocket. */
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: #e3dacd;
+  box-shadow: 0 8px 22px #4b35251c;
+}
+/* Him on the left, her on the right: two old prints tucked into the pocket. The
+   clip only trims below the pocket, so the prints never show under the envelope. */
+.letter-photos {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 12%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 112%;
+  clip-path: inset(-50% -20% 0);
+}
+.letter-photo {
+  width: 37%;
+  height: 100%;
+  object-fit: cover;
+  border: 5px solid #fff;
+  box-shadow: 0 2px 8px #4b352533;
+  transform: rotate(-5deg);
+  transform-origin: 50% 100%;
+  transition: transform 1.1s cubic-bezier(0.22, 0.8, 0.3, 1) 0.35s;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.letter-photo + .letter-photo {
+  height: 96%;
+  margin-left: -8px;
+  transform: rotate(5deg);
+  transition-delay: 0.5s;
+}
+.envelope.is-closed .letter-photo {
+  transform: translateY(58%);
+}
+.envelope-front {
+  position: absolute;
+  z-index: 2;
+  inset: 38% 0 0;
+  border-radius: 0 0 4px 4px;
+  background: #f4eee6;
+  clip-path: polygon(0 0, 50% 22%, 100% 0, 100% 100%, 0 100%);
+}
+/* The bottom flap, one shade deeper. */
+.envelope-front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #eee6db;
+  clip-path: polygon(0 100%, 50% 40%, 100% 100%);
+}
+.envelope-front p {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  color: #5a4636;
+  font: 1.05rem/1.2 var(--hand);
+}
+.envelope-groom {
+  left: 8%;
+  top: 30%;
+  text-align: left;
+}
+.envelope-bride {
+  right: 8%;
+  bottom: 10%;
+  text-align: right;
+}
+.letter-text {
+  margin: 44px 0 0;
+  font: 1.5rem/1.5 var(--hand);
+}
+.letter-sign {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font: 1.3rem/1 var(--hand);
+}
+
 .photo-surface {
   display: block;
   width: 100%;
