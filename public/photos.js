@@ -1,7 +1,8 @@
+// The first three are the scrapbook cards, in order.
 const photos = [
-  { file: "studio", alt: "꽃다발을 든 윤재와 소정의 스튜디오 사진" },
+  { file: "childhood-1", alt: "빨간 의자에 앉아 웃는 어린 시절 사진" },
+  { file: "childhood-2", alt: "놀이터 흔들다리에 걸터앉은 어린 시절 사진" },
   { file: "garden", alt: "초록빛 정원에 나란히 선 윤재와 소정" },
-  { file: "sunset", alt: "노을이 지는 해변을 함께 걷는 두 사람" },
   { file: "window", alt: "햇살이 드는 창가에서 마주 보는 두 사람" },
   { file: "portrait-sojung", alt: "드레스를 입은 소정" },
   { file: "portrait-yunjae", alt: "부케를 든 윤재" },

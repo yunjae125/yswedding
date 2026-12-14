@@ -1,10 +1,11 @@
 const grid = document.getElementById("photo-grid");
 const modal = document.getElementById("lightbox");
 const large = document.getElementById("large-photo");
+// One note per scrapbook card, matching photos[0..2].
 const albumNotes = [
-  "창가에 머문 햇살",
+  "빨간 의자 위 작은 미소",
+  "흔들다리 위 개구쟁이",
   "초록빛으로 기억될 날",
-  "노을을 따라 걷던 우리",
 ];
 let current = 0;
 let opener = null;
@@ -311,20 +312,25 @@ window.addEventListener("resize", () => {
   )
     return;
   const pending = new Map();
+  // Each block rises in once and then stays put; scrolling back never replays it.
+  const settle = (element) => {
+    pending.delete(element);
+    observer.unobserve(element);
+  };
   const observer = new IntersectionObserver(
     (entries) => {
-      entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
+      entries.forEach(({ target, isIntersecting }) => {
         const animation = pending.get(target);
-        if (!animation) return;
-        if (isIntersecting) {
-          if (animation.playState === "paused") animation.play();
-        } else if (
-          boundingClientRect.top > window.innerHeight / 2 &&
-          !target.contains(document.activeElement)
-        ) {
-          // Re-arm only below the viewport, never hide content as it leaves at the top.
-          animation.pause();
-          animation.currentTime = 0;
+        if (!animation || !isIntersecting) return;
+        animation.play();
+        settle(target);
+      });
+      // Blocks already above the screen (a fast flick or a jump to a link)
+      // simply appear, so nothing rises in while scrolling back up.
+      pending.forEach((animation, element) => {
+        if (element.getBoundingClientRect().bottom <= 0) {
+          animation.cancel();
+          settle(element);
         }
       });
     },
@@ -346,6 +352,8 @@ window.addEventListener("resize", () => {
       fill: "both",
     });
     animation.pause();
+    // Once finished, drop the effect; the block already sits at its final place.
+    animation.addEventListener("finish", () => animation.cancel(), { once: true });
     pending.set(element, animation);
     observer.observe(element);
   });
