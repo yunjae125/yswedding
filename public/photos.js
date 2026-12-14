@@ -1,5 +1,6 @@
 // 3열 그리드 갤러리. public/photos/gallery/NN.webp(긴 변 1600px)와
-// NN-thumb.webp(420px 정사각)를 짝으로 둡니다. 배열 순서가 화면 순서입니다.
+// NN-thumb.webp(420px 정사각)를 짝으로 둡니다. 배열 순서가 화면 순서이고,
+// 파일 번호는 순서와 상관없이 새 사진에 다음 번호를 붙입니다.
 const galleryPhotos = [
   { file: "gallery/01", alt: "창가에 기대어 부케를 든 윤재" },
   { file: "gallery/02", alt: "부케를 들고 고개를 숙인 윤재" },
@@ -9,10 +10,17 @@ const galleryPhotos = [
   { file: "gallery/06", alt: "수줍게 웃는 소정과 곁에 선 윤재" },
   { file: "gallery/07", alt: "벽에 기댄 윤재와 앉아 있는 소정" },
   { file: "gallery/08", alt: "소정의 머리카락을 넘겨 주는 윤재" },
-  { file: "gallery/09", alt: "통창 앞에서 마주 보는 두 사람" },
+  { file: "gallery/20", alt: "부케를 든 소정에게 다가가 기댄 윤재" },
+  { file: "gallery/09", alt: "통창 앞에서 소정을 한 바퀴 돌려 주는 윤재의 흑백 사진" },
+  { file: "gallery/21", alt: "흰 타일 벽 앞에 나란히 선 두 사람" },
+  { file: "gallery/22", alt: "흰 타일 벽 앞에서 윤재의 어깨에 손을 얹은 소정" },
+  { file: "gallery/23", alt: "소파에 앉은 윤재에게 기대어 웃는 소정" },
   { file: "gallery/10", alt: "물가에서 부케 향을 맡는 소정" },
-  { file: "gallery/11", alt: "나무 아래 풀밭에 나란히 선 두 사람" },
-  { file: "gallery/12", alt: "베일 아래에서 입맞추는 두 사람의 흑백 사진" },
+  { file: "gallery/11", alt: "물가 나무 아래에서 팔짱을 끼고 웃는 두 사람" },
+  { file: "gallery/24", alt: "나무 앞에서 팔짱을 끼고 선 두 사람" },
+  { file: "gallery/25", alt: "숲속 풀밭에 나란히 선 두 사람" },
+  { file: "gallery/12", alt: "물가에서 베일을 쓰고 마주 안은 두 사람" },
+  { file: "gallery/26", alt: "물가 나무 그늘에서 베일을 쓴 소정을 안은 윤재" },
   { file: "gallery/13", alt: "풀밭에 함께 누워 웃는 두 사람" },
   { file: "gallery/14", alt: "노을 진 바닷가를 함께 걷는 두 사람" },
   { file: "gallery/15", alt: "노을 바다 앞에서 꽃다발을 든 소정" },
