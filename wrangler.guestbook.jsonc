@@ -1,0 +1,15 @@
+{
+  "name": "yswedding-guestbook",
+  "main": "worker/guestbook-cloudflare.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "yswedding-guestbook",
+      "database_id": "8bda9481-bb5e-49d6-8b5e-77248181464a",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}
