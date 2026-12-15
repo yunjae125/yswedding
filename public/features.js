@@ -152,22 +152,32 @@ $("share").onclick = async () => {
 };
 let page = 0,
   loadSequence = 0;
-async function api(method, body) {
-  const res = await fetch(
-    (location.hostname === "yunjae125.github.io"
-      ? "https://yswedding-guestbook.ghkddbswo127.workers.dev"
-      : "") +
-      "/api/messages" +
-      (method === "GET" ? `?page=${page}` : ""),
-    {
+// GitHub Pages has no server: there the guestbook and RSVP go to the Cloudflare Worker.
+const apiOrigin =
+  location.hostname === "yunjae125.github.io"
+    ? "https://yswedding-guestbook.ghkddbswo127.workers.dev"
+    : "";
+async function request(path, method, body) {
+  let res, data;
+  try {
+    res = await fetch(apiOrigin + path, {
       method,
       headers: method === "GET" ? {} : { "Content-Type": "application/json" },
       body: body ? JSON.stringify(body) : undefined,
-    },
-  );
-  const data = await res.json();
+    });
+    data = await res.json();
+  } catch {
+    throw new Error("연결을 확인하고 다시 시도해 주세요.");
+  }
   if (!res.ok) throw new Error(data.error || "잠시 후 다시 시도해 주세요.");
   return data;
+}
+function api(method, body) {
+  return request(
+    "/api/messages" + (method === "GET" ? `?page=${page}` : ""),
+    method,
+    body,
+  );
 }
 async function loadMessages() {
   const sequence = ++loadSequence;
@@ -350,6 +360,112 @@ form.addEventListener("submit", async (event) => {
 
 updateRemaining();
 loadMessages();
+
+// RSVP: a short card opens once when the calendar comes into view, like a printed
+// reply card; its button (or the one under the calendar) opens the answer form.
+const attendDialog = $("attend-dialog");
+const rsvpDialog = $("rsvp-dialog");
+const rsvpForm = $("rsvp-form");
+const submitRsvp = $("submit-rsvp");
+const rsvpStorageKey = "yswedding-rsvp";
+let rsvpId;
+
+function savedRsvp() {
+  try {
+    return JSON.parse(localStorage.getItem(rsvpStorageKey));
+  } catch {
+    return null;
+  }
+}
+function openRsvpDialog(dialog) {
+  dialog.showModal();
+  document.body.classList.add("modal-open");
+}
+for (const dialog of [attendDialog, rsvpDialog]) {
+  dialog.querySelector("[data-close-dialog]").onclick = () => dialog.close();
+  dialog.addEventListener("close", () => {
+    if (!document.querySelector("dialog[open]"))
+      document.body.classList.remove("modal-open");
+  });
+}
+// Tapping the dim area closes the card, but never the form someone is filling in.
+attendDialog.addEventListener("click", (event) => {
+  if (event.target === attendDialog) attendDialog.close();
+});
+rsvpDialog.addEventListener("cancel", (event) => {
+  if (submitRsvp.disabled) event.preventDefault();
+});
+
+function syncRsvpForm() {
+  $("rsvp-attending").hidden = rsvpForm.elements.attend.value === "no";
+}
+function openRsvpForm() {
+  const saved = savedRsvp();
+  rsvpForm.reset();
+  rsvpId = saved?.id;
+  for (const [name, value] of Object.entries(saved?.answer || {})) {
+    const field = rsvpForm.elements[name];
+    if (field && value !== null) field.value = String(value);
+  }
+  $("rsvp-saved").hidden = !saved;
+  $("rsvp-error").textContent = "";
+  syncRsvpForm();
+  openRsvpDialog(rsvpDialog);
+}
+rsvpForm.addEventListener("change", syncRsvpForm);
+$("open-rsvp").onclick = openRsvpForm;
+$("start-rsvp").onclick = () => {
+  attendDialog.close();
+  openRsvpForm();
+};
+
+rsvpForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (submitRsvp.disabled) return;
+  const fields = rsvpForm.elements;
+  const attending = fields.attend.value === "yes";
+  const answer = {
+    attend: fields.attend.value,
+    side: fields.side.value,
+    name: fields.name.value.trim(),
+    phone: fields.phone.value.trim(),
+    companions: attending ? Number(fields.companions.value) : 0,
+    meal: attending ? fields.meal.value || null : null,
+    note: fields.note.value.trim(),
+  };
+  // One id per device: resending (or a retry after a lost reply) updates the same answer.
+  rsvpId ??= crypto.randomUUID();
+  submitRsvp.disabled = true;
+  submitRsvp.textContent = "보내는 중…";
+  $("rsvp-error").textContent = "";
+  try {
+    await request("/api/rsvp", "POST", { id: rsvpId, ...answer });
+    try {
+      localStorage.setItem(rsvpStorageKey, JSON.stringify({ id: rsvpId, answer }));
+    } catch {}
+    rsvpDialog.close();
+    toast("참석 정보를 전달했습니다. 감사합니다.");
+  } catch (error) {
+    $("rsvp-error").textContent = error.message;
+  } finally {
+    submitRsvp.disabled = false;
+    submitRsvp.textContent = "등록하기";
+  }
+});
+
+// Guests who already answered on this device aren't asked again; the button still works.
+const calendarTable = document.querySelector(".calendar");
+if ("IntersectionObserver" in window && calendarTable && !savedRsvp()) {
+  const rsvpWatcher = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting || document.querySelector("dialog[open]")) return;
+      rsvpWatcher.disconnect();
+      openRsvpDialog(attendDialog);
+    },
+    { threshold: 0.9 },
+  );
+  rsvpWatcher.observe(calendarTable);
+}
 
 const music = $("cover-music");
 const musicButton = document.querySelector(".cover-music-button");
